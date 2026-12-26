@@ -1,5 +1,28 @@
 # Memory Lane
 
+## English summary
+
+**Memory Lane** is a personal memory journal: an **Android app** (Java, XML) backed by a **Spring Boot REST API** and **PostgreSQL**. Users save memories with a date, category, mood, optional location and up to five photos, then find them again on a timeline, a map, a calendar or through search. Each account can only see its own data.
+
+- **Backend:** Java 17, Spring Boot, Spring Data JPA, Flyway, integration tests on a real PostgreSQL database
+- **Mobile:** Java 17, feature-based packages, ViewModel, Navigation Component, MapLibre
+- **Process:** a branch and a reviewed pull request for each task, with build, lint and tests in GitHub Actions
+
+Built by a team of four as a university course project. The rest of this README is in Turkish.
+
+### My contribution (Ayşe Nur Kendirci)
+
+I owned the photo feature from the API to the Android app, and set up the foundations of the mobile app.
+
+- **Photo API:** built upload, listing and download endpoints that check the real file type, limit size and count, and treat a retried upload as the same photo
+- **Safe file cleanup:** files are deleted only after the database transaction commits; files with no owner are quarantined first, so a wrong or restored database cannot wipe real photos
+- **Android upload queue:** sends photos in order, handles partial failures and rate limits, and lets the user retry without creating duplicates
+- **Mobile foundations:** built the HTTP client, error handling, shared theme and components, and tab navigation; release builds without an HTTPS server address are blocked
+- **Calendar and profile:** built the memory calendar with reminders from past years, and redesigned the profile screen
+- **Tests and docs:** wrote unit and integration tests for these parts, and documented the mobile architecture and photo flow
+
+## Türkçe
+
 Memory Lane, kişisel bir anı defteridir. Kullanıcı hesap açar; anılarını başlık, tarih, kategori, duygu, isteğe bağlı konum ve en fazla beş fotoğrafla kaydeder; zaman çizelgesinde, haritada ve aramayla geri bulur. Her hesabın verisi yalnızca kendisine görünür.
 
 Repo iki uygulamadan oluşur: Java + XML ile yazılmış bir **Android uygulaması** ve Java **Spring Boot REST API**. Veriler **PostgreSQL**'de tutulur. Proje bir ders kapsamında geliştirilmiştir.
